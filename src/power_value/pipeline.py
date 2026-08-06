@@ -12,12 +12,7 @@ from .forecasting import FORECAST_MODELS, BacktestConfig, expanding_monthly_back
 from .plots import forecast_value_relationship
 from .smard import load_processed
 
-PUBLISHED_STRATEGIES = (
-    "previous_day",
-    "gradient_boosting",
-    "historical_profile",
-    "perfect_foresight",
-)
+PUBLISHED_STRATEGIES = (*FORECAST_MODELS, "perfect_foresight")
 
 
 def _result_summary(
@@ -91,7 +86,7 @@ def run_pipeline(project_root: Path = PROJECT_ROOT) -> pd.DataFrame:
     reports.mkdir(parents=True, exist_ok=True)
     result_summary.to_csv(reports / "result_summary.csv", index=False)
     forecast_value_relationship(
-        result_summary[result_summary["strategy"].isin(PUBLISHED_STRATEGIES[:3])],
+        result_summary,
         reports / "forecast_value_relationship.png",
     )
     return result_summary

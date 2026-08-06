@@ -27,22 +27,22 @@ The detailed assumptions are documented in [the methodology](docs/methodology.md
 
 | 2024 strategy | Price MAE (EUR/MWh) | Simulated net battery revenue (EUR) |
 |---|---:|---:|
-| Previous day | 27.82 | 56,446 |
 | Gradient boosting | **22.72** | 61,850 |
+| Ridge | 25.39 | 60,815 |
+| Previous day | 27.82 | 56,446 |
+| Previous week | 32.80 | 58,703 |
 | Historical profile | 38.83 | **61,898** |
 | Perfect foresight | n/a | 71,331 |
 
-Gradient boosting improved both accuracy and simulated revenue relative to previous-day
-persistence. The more interesting result is that the much less accurate historical-profile
-forecast produced slightly higher battery revenue than gradient boosting.
+Gradient boosting substantially reduced MAE relative to the benchmarks, while its simulated
+battery revenue was effectively identical to that of the historical profile: EUR 61,850 versus
+EUR 61,898. The EUR 48 difference is too small to interpret as evidence that the historical
+profile is superior. Instead, the result shows that a substantial improvement in average price
+accuracy does not necessarily translate into a proportionate improvement in operational value.
+For battery scheduling, the effect of a forecast on charging and discharging decisions matters
+more than its average error alone.
 
-The difference in revenue between those two strategies is small, so it is not evidence that the
-historical profile is generally superior. It illustrates the central point of the project:
-**average forecast accuracy and operational value are related, but not necessarily aligned.** For
-battery scheduling, the ordering of low- and high-price hours and the spreads between them can
-matter more than average absolute error.
-
-![Forecast accuracy versus simulated battery value](reports/forecast_value_relationship.png)
+![Forecast accuracy and battery value by strategy](reports/forecast_value_relationship.png)
 
 The underlying values are in [the result table](reports/result_summary.csv).
 
