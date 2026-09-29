@@ -14,7 +14,7 @@ lint:
 
 reproduce: test
 	PYTHONPATH=$(PYTHONPATH) $(PYTHON) scripts/run_analysis.py
-	git diff --exit-code -- reports/result_summary.csv
+	git diff --exit-code -- reports/result_summary.csv reports/revenue_differences.csv
 
 refresh-data:
 	PYTHONPATH=$(PYTHONPATH) $(PYTHON) scripts/download_data.py --refresh
