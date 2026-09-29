@@ -15,6 +15,35 @@ def error_metrics(actual: pd.Series, predicted: pd.Series) -> dict[str, float]:
     }
 
 
+def paired_daily_bootstrap(
+    daily_a: pd.Series,
+    daily_b: pd.Series,
+    n_resamples: int = 5000,
+    seed: int = 0,
+) -> dict[str, float]:
+    """Bootstrap the total difference between two strategies' daily outcomes.
+
+    Days are resampled with replacement, keeping each day's pair together, so
+    the interval shows how much the total depends on which days happened to
+    fall in the test year.
+    """
+    aligned = pd.concat([daily_a, daily_b], axis=1, join="inner").dropna()
+    difference = (aligned.iloc[:, 0] - aligned.iloc[:, 1]).to_numpy(dtype=float)
+    if difference.size == 0:
+        raise ValueError("No overlapping days to compare")
+    rng = np.random.default_rng(seed)
+    draws = rng.integers(0, difference.size, size=(n_resamples, difference.size))
+    totals = difference[draws].sum(axis=1)
+    lower, upper = np.percentile(totals, [2.5, 97.5])
+    return {
+        "n_days": int(difference.size),
+        "total_difference_eur": float(difference.sum()),
+        "ci95_lower_eur": float(lower),
+        "ci95_upper_eur": float(upper),
+        "share_of_days_first_higher": float((difference > 0).mean()),
+    }
+
+
 def _daily_rank_correlation(frame: pd.DataFrame, prediction: str) -> float:
     correlations = frame.groupby("delivery_date", observed=True).apply(
         lambda group: group["price_eur_mwh"].corr(group[prediction], method="spearman"),
