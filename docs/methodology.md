@@ -58,6 +58,15 @@ net revenue   = gross revenue - 2.50 EUR/MWh * sum(c[t] + d[t])
 Perfect foresight solves the same problem using actual prices. Value capture is aggregate strategy
 net revenue divided by aggregate perfect-foresight net revenue; daily ratios are not averaged.
 
+## Uncertainty of revenue differences
+
+Revenue differences between strategies are reported with a paired daily bootstrap. For each
+pair of strategies, the 366 daily net-revenue differences in 2024 are resampled with replacement
+5,000 times (fixed seed), and the 2.5th and 97.5th percentiles of the resampled totals form the
+95% interval. Pairing by day removes the common day-to-day variation in achievable arbitrage, so
+the interval reflects only how consistently one strategy outperforms the other. Days are treated
+as independent; serial correlation in forecast quality would widen the intervals somewhat.
+
 ## Interpretation boundary
 
 The revenue comparison isolates the operational consequence of using different point forecasts
